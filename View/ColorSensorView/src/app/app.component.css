@@ -1,0 +1,436 @@
+/* --- ESTILOS GENERALES --- */
+* {
+  box-sizing: border-box;
+}
+
+html, body, button, input, select, textarea, .mat-typography {
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.dashboard-card, body, mat-toolbar, .terminal-window {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* --- HEADER BAR --- */
+.app-header {
+  height: 64px;
+  background-color: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 24px;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  color: var(--accent-color);
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.app-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, var(--text-main) 60%, var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.connection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.connection-pill.connected {
+  background-color: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+.theme-toggle-btn {
+  color: var(--text-main) !important;
+  width: 48px;
+  height: 48px;
+  border-radius: 50px;
+  background-color: transparent;
+}
+
+/* --- CONTENEDOR DASHBOARD --- */
+.dashboard-container {
+  padding: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- ESTRUCTURA GRID --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 380px 1fr; /* Columna izquierda de control y telemetría, columna derecha de gráfica */
+    align-items: stretch;
+  }
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 24px;
+}
+
+/* --- ESTILOS DE MAT-CARD --- */
+.dashboard-card {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* width: fit-content; */
+}
+
+mat-card-header {
+  /* padding: 20px 20px 10px 20px !important; */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.connection-card-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 15px;
+}
+
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+
+mat-card-title {
+  color: var(--text-main) !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+mat-card-subtitle {
+  color: var(--text-sub) !important;
+  font-size: 0.8rem !important;
+  margin-top: 2px !important;
+}
+
+mat-card-avatar {
+  background-color: rgba(63, 81, 181, 0.1);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px !important;
+}
+
+.card-body {
+  padding: 20px !important;
+  flex-grow: 1;
+}
+
+/* --- CARD DE CONEXIÓN --- */
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.full-width {
+  flex-grow: 1;
+}
+
+.refresh-btn {
+  margin-bottom: 22px; /* Alineación con el outline de mat-form-field */
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.card-footer {
+  padding: 16px 20px !important;
+  border-top: 1px solid var(--border-color);
+}
+
+.action-btn {
+  width: 100%;
+  padding: 24px 0 !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.connect-btn {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3) !important;
+}
+
+.connect-btn:hover {
+  background-color: #4338ca !important;
+}
+
+/* --- PREVISUALIZACIÓN EN TIEMPO REAL --- */
+.preview-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.metrics-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-sub);
+}
+
+.metric-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.lux-text {
+  color: #ffd23f;
+}
+
+.coordinates-text {
+  color: #38bdf8;
+  font-family: 'Consolas', monospace;
+}
+
+.color-name-text {
+  color: var(--text-main);
+}
+
+/* Círculo de color dinámico */
+.color-preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.color-preview-glow {
+  border-radius: 50%;
+  padding: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  transition: box-shadow 0.5s ease;
+}
+
+.color-preview-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.color-hex-label {
+  font-family: 'Consolas', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: rgba(15, 23, 42, 0.7);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* --- CARD DE GRÁFICA --- */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 450px; /* Tamaño ideal para visualización horizontal */
+}
+
+.canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* --- CARD DE CONSOLA DE LOGS --- */
+.logs-card {
+  margin-top: 0px;
+}
+
+.console-body {
+  padding: 10px !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-window {
+  flex-grow: 1;
+  background-color: var(--bg-console);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+  font-family: 'Fira Code', 'Consolas', 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  height: 180px;
+}
+
+.empty-terminal-msg {
+  color: var(--text-time);
+  text-align: center;
+  margin-top: 60px;
+}
+
+.terminal-line {
+  margin-bottom: 6px;
+  display: flex;
+  gap: 10px;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.line-time {
+  color: var(--text-time);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.line-text {
+  color: #e2e8f0;
+}
+
+.terminal-line.system .line-text {
+  color: var(--text-system);
+  font-weight: 600;
+}
+
+.terminal-line.rx .line-text {
+  color: var(--text-rx);
+}
+
+.terminal-line.error .line-text {
+  color: var(--text-error);
+  font-weight: 600;
+}
+
+.card-footer-right {
+  padding: 14px 20px !important;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}

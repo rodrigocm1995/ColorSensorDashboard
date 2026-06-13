@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "CONFIGURACION GENERAL",
+      "path": "D:/VisualStudioProjects/NucleoBoard_ColorSensorDashboard",
+    },
+    {
+      "name": "SERVICIO BACKEND (C#)",
+      "path": "D:/VisualStudioProjects/NucleoBoard_ColorSensorDashboard/Service/ColorSensorService",
+    },
+    {
+      "name": "VISTA FRONTEND (Angular)",
+      "path": "D:/VisualStudioProjects/NucleoBoard_ColorSensorDashboard/View/ColorSensorView",
+    },
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+}

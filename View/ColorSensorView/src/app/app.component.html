@@ -1,0 +1,187 @@
+<mat-toolbar color="primary" class="app-header">
+  <div class="header-container">
+    <div class="logo-area">
+      <mat-icon class="header-icon">palette</mat-icon>
+      <span class="app-title">NucleoBoard Color Sensor Dashboard</span>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Indicador de estado global -->
+      <span class="connection-pill" [class.connected]="telemetryService.isConnected()">
+        <span class="status-dot"></span>
+        {{ telemetryService.isConnected() ? 'CONECTADO (' + telemetryService.activePort() + ')' : 'DESCONECTADO' }}
+      </span>
+
+      <!-- Botón de Modo Día / Noche -->
+      <button mat-fab (click)="onToggleTheme()" matTooltip="Cambiar Tema" class="theme-toggle-btn">
+        <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <div class="dashboard-grid">
+    
+    <!-- COLUMNA IZQUIERDA: CONFIGURACIÓN Y TELEMETRÍA -->
+    <div class="left-column">
+      
+      <!-- CARD 1: CONFIGURACIÓN DE CONEXIÓN -->
+      <mat-card class="dashboard-card connection-card">
+        <mat-card-header class="connection-card-header">
+          <div>
+            <mat-icon aria-hidden="false" aria-label="Example cable icon" fontIcon="cable"></mat-icon>
+          </div>
+          <div>
+            <mat-card-title>Conexión de Tarjeta</mat-card-title>
+            <mat-card-subtitle>NUCLEO-F303RE & OPT4048</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+        
+        <mat-card-content class="card-body">
+          <div class="form-row">
+            <!-- Dropdown para Puertos COM -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Puerto COM</mat-label>
+              <mat-select [(ngModel)]="selectedPort" [disabled]="telemetryService.isConnected()">
+                @if (availablePorts().length === 0) {
+                  <mat-option disabled>No hay puertos detectados</mat-option>
+                } @else {
+                  @for (port of availablePorts(); track port) {
+                    <mat-option [value]="port">{{ port }}</mat-option>
+                  }
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <!-- Botón de Refrescar Puertos -->
+            <button mat-icon-button (click)="loadPorts()" [disabled]="telemetryService.isConnected()" class="refresh-btn" matTooltip="Refrescar Puertos">
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </div>
+
+          <!-- Dropdown para Baudios -->
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Baudios (Baud Rate)</mat-label>
+              <mat-select [(ngModel)]="selectedBaudRate" [disabled]="telemetryService.isConnected()">
+                @for (baud of baudRates; track baud) {
+                  <mat-option [value]="baud">{{ baud }} bps</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <!-- Espaciador invisible para alinear el ancho con el selector de arriba -->
+            <button mat-icon-button class="refresh-btn" style="visibility: hidden; pointer-events: none;"></button>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="card-footer">
+          @if (!telemetryService.isConnected()) {
+            <button mat-flat-button color="accent" class="action-btn connect-btn" [disabled]="!selectedPort()" (click)="onConnect()">
+              <mat-icon>link</mat-icon> Conectar
+            </button>
+          } @else {
+            <button mat-flat-button color="warn" class="action-btn disconnect-btn" (click)="onDisconnect()">
+              <mat-icon>link_off</mat-icon> Desconectar
+            </button>
+          }
+        </mat-card-actions>
+      </mat-card>
+
+      <!-- CARD 2: LECTURA EN TIEMPO REAL -->
+      <mat-card class="dashboard-card live-preview-card">
+        <mat-card-header class="connection-card-header">
+          <div>
+            <span class="material-icons">data_saver_on</span>
+          </div>
+          <div>
+            <mat-card-title>Telemetría de Sensor</mat-card-title>
+            <mat-card-subtitle>Valores actuales de la medición</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content class="card-body preview-layout">
+          <div class="metrics-area">
+            <div class="metric-box">
+              <span class="metric-label">Luminosidad</span>
+              <span class="metric-value lux-text">{{ currentLux() }}</span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Coordenadas CIE xy</span>
+              <span class="metric-value coordinates-text">{{ currentCoordinates() }}</span>
+            </div>
+
+            <div class="metric-box">
+              <span class="metric-label">Tono Estimado</span>
+              <span class="metric-value color-name-text">{{ currentColorName() }}</span>
+            </div>
+          </div>
+
+          <div class="color-preview-container">
+            <!-- Círculo de previsualización del color capturado -->
+            <div class="color-preview-glow" [style.box-shadow]="'0 8px 30px ' + currentHexColor() + '88'">
+              <div class="color-preview-circle" [style.background-color]="currentHexColor()">
+                <div class="color-hex-label">{{ currentHexColor() }}</div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: GRÁFICA (SUPERIOR) Y CONSOLA DE LOGS (INFERIOR) -->
+    <div class="right-column">
+      
+      <!-- CARD 3: GRÁFICA CIE xy 1931 -->
+      <mat-card class="dashboard-card chart-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>show_chart</mat-icon>
+          <mat-card-title>Diagrama de Cromaticidad CIE 1931 xy</mat-card-title>
+          <mat-card-subtitle>Espacio de color percibido por el ojo humano</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="card-body chart-wrapper">
+          <div class="canvas-container">
+            <!-- Canvas para Chart.js -->
+            <canvas #cieChartCanvas></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- CARD 4: CONSOLA DE LOGS SERIALES -->
+      <mat-card class="dashboard-card logs-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>terminal</mat-icon>
+          <mat-card-title>Consola de Logs Seriales</mat-card-title>
+          <mat-card-subtitle>Datos recibidos de la NucleoBoard</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="card-body console-body">
+          <div #terminalConsole class="terminal-window">
+            @if (telemetryService.terminalLines().length === 0) {
+              <div class="empty-terminal-msg">Sin datos. Conéctate a un puerto COM para ver los logs...</div>
+            } @else {
+              @for (line of telemetryService.terminalLines(); track line) {
+                <div class="terminal-line" [class]="line.type">
+                  <span class="line-time">[{{ line.timestamp }}]</span>
+                  <span class="line-text">{{ line.text }}</span>
+                </div>
+              }
+            }
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="card-footer-right">
+          <button mat-stroked-button color="primary" [disabled]="telemetryService.terminalLines().length === 0" (click)="onClearConsole()">
+            <mat-icon>delete_sweep</mat-icon> Limpiar Consola
+          </button>
+        </mat-card-actions>
+      </mat-card>
+      
+    </div>
+
+  </div>
+</div>
