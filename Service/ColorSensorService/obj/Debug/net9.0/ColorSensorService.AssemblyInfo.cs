@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ColorSensorService")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65ff53dd2aeb198bcaf15cc66241fdb2b594a454")]
 [assembly: System.Reflection.AssemblyProductAttribute("ColorSensorService")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ColorSensorService")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -226,14 +226,17 @@ export class AppComponent implements OnInit, AfterViewInit {
     const ctx = this.offscreenCieCanvas.getContext('2d');
     if (!ctx) return;
 
+    // Generar locus suavizado con interpolación Catmull-Rom para lograr bordes redondos y estilizados
+    const smoothLocus = this.interpolatePoints(SPECTRAL_LOCUS, 20);
+
     // Dibujar el camino del Locus Espectral (herradura)
     ctx.beginPath();
     const mapX = (cx: number) => (cx / 0.8) * width;
     const mapY = (cy: number) => (1.0 - (cy / 0.9)) * height;
 
-    ctx.moveTo(mapX(SPECTRAL_LOCUS[0].x), mapY(SPECTRAL_LOCUS[0].y));
-    for (let i = 1; i < SPECTRAL_LOCUS.length; i++) {
-      ctx.lineTo(mapX(SPECTRAL_LOCUS[i].x), mapY(SPECTRAL_LOCUS[i].y));
+    ctx.moveTo(mapX(smoothLocus[0].x), mapY(smoothLocus[0].y));
+    for (let i = 1; i < smoothLocus.length; i++) {
+      ctx.lineTo(mapX(smoothLocus[i].x), mapY(smoothLocus[i].y));
     }
     ctx.closePath();
 
@@ -242,6 +245,44 @@ export class AppComponent implements OnInit, AfterViewInit {
 
     // Dibujar el gradiente rectangular sobre la máscara de recorte
     ctx.drawImage(tempCanvas, 0, 0);
+  }
+
+  // Genera un conjunto densamente interpolado de puntos utilizando splines de Catmull-Rom para redondear el contorno
+  private interpolatePoints(points: { x: number; y: number }[], stepsPerSegment: number = 20): { x: number; y: number }[] {
+    if (points.length < 3) return points;
+    const result: { x: number; y: number }[] = [];
+    
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i === 0 ? 0 : i - 1];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[i === points.length - 2 ? points.length - 1 : i + 2];
+      
+      for (let step = 0; step < stepsPerSegment; step++) {
+        const t = step / stepsPerSegment;
+        const t2 = t * t;
+        const t3 = t2 * t;
+        
+        // Catmull-Rom spline formula
+        const x = 0.5 * (
+          (2 * p1.x) +
+          (-p0.x + p2.x) * t +
+          (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+          (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+        );
+        
+        const y = 0.5 * (
+          (2 * p1.y) +
+          (-p0.y + p2.y) * t +
+          (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+          (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+        );
+        
+        result.push({ x, y });
+      }
+    }
+    result.push(points[points.length - 1]);
+    return result;
   }
 
   // Algoritmo Ray-Casting para verificar si un punto está dentro de un polígono
@@ -378,11 +419,11 @@ export class AppComponent implements OnInit, AfterViewInit {
             title: {
               display: true,
               text: 'Coordenada x',
-              font: { family: 'Outfit', size: 12, weight: 'bold' }
+              font: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' }
             },
             ticks: {
               stepSize: 0.1,
-              font: { family: 'Outfit', size: 10 }
+              font: { family: 'Plus Jakarta Sans', size: 10 }
             }
           },
           y: {
@@ -391,11 +432,11 @@ export class AppComponent implements OnInit, AfterViewInit {
             title: {
               display: true,
               text: 'Coordenada y',
-              font: { family: 'Outfit', size: 12, weight: 'bold' }
+              font: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' }
             },
             ticks: {
               stepSize: 0.1,
-              font: { family: 'Outfit', size: 10 }
+              font: { family: 'Plus Jakarta Sans', size: 10 }
             }
           }
         }

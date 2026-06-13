@@ -48,3 +48,4 @@ D:\VisualStudioProjects\NucleoBoard_ColorSensorDashboard\Service\ColorSensorServ
 D:\VisualStudioProjects\NucleoBoard_ColorSensorDashboard\Service\ColorSensorService\obj\Debug\net9.0\ColorSensorService.pdb
 D:\VisualStudioProjects\NucleoBoard_ColorSensorDashboard\Service\ColorSensorService\obj\Debug\net9.0\ColorSensorService.genruntimeconfig.cache
 D:\VisualStudioProjects\NucleoBoard_ColorSensorDashboard\Service\ColorSensorService\obj\Debug\net9.0\ref\ColorSensorService.dll
+D:\VisualStudioProjects\NucleoBoard_ColorSensorDashboard\Service\ColorSensorService\obj\Debug\net9.0\ColorSensorService.sourcelink.json

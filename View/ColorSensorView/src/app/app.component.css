@@ -110,7 +110,7 @@ body {
 /* --- CONTENEDOR DASHBOARD --- */
 .dashboard-container {
   padding: 24px;
-  max-width: 1600px;
+  max-width: 1100px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -153,7 +153,6 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  /* width: fit-content; */
 }
 
 mat-card-header {
@@ -348,6 +347,7 @@ mat-card-avatar {
 
 /* --- CARD DE GRÁFICA --- */
 .chart-card {
+  height:600px;
   display: flex;
   flex-direction: column;
 }
